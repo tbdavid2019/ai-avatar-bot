@@ -2078,9 +2078,15 @@
   (function bindTyping() {
     const ti = document.getElementById('type-input');
     const send = () => { const t = ti.value.trim(); if (!t) return; ti.value = ''; handleUser(t); };
+    let composing = false;
+    let lastCompositionEndAt = -Infinity;
+    ti.addEventListener('compositionstart', () => { composing = true; });
+    ti.addEventListener('compositionend', () => { composing = false; lastCompositionEndAt = Date.now(); });
+    ti.addEventListener('blur', () => { composing = false; });
     document.getElementById('btn-send').onclick = send;
     ti.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) { e.preventDefault(); send(); }
+      if (e.isComposing || composing || e.keyCode === 229 || Date.now() - lastCompositionEndAt < 120) return;
+      if (e.key === 'Enter') { e.preventDefault(); send(); }
     });
   })();
   document.getElementById('btn-mic').onclick = () => {
