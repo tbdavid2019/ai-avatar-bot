@@ -15,11 +15,11 @@
     "@clerk/backend": "^3.11.6",
     "@neondatabase/serverless": "^1.1.0",
     "cheerio": "^1.2.0",
-    "msedge-tts": "^2.0.7"
+    "msedge-tts": "^2.0.7",
+    "patch-package": "^8.0.0"
   },
   "devDependencies": {
-    "@playwright/test": "^1.61.1",
-    "patch-package": "^8.0.0"
+    "@playwright/test": "^1.61.1"
   },
   "overrides": {
     "ws": "8.23.0",
